@@ -1,0 +1,13 @@
+.env
+tidal_token.json
+library.db
+audio_cache/
+playlists/
+output/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.DS_Store
+Thumbs.db

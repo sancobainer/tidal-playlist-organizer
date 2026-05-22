@@ -1,0 +1,25 @@
+tidalapi>=0.7.0
+musicbrainzngs>=0.7.1
+yt-dlp>=2024.1.0
+librosa>=0.10.0
+numpy>=1.24.0
+scipy>=1.11.0
+soundfile>=0.12.0
+pyrekordbox>=0.3.0
+click>=8.1.0
+python-dotenv>=1.0.0
+rich>=13.0
+
+python -c "
+import yt_dlp, os
+url = 'https://amz-pr-fa.audio.tidal.com/17f59e35f419fe050945d8f5364eb8b5.mp4?token=1779425605~NzQzOWJjOTNlMzg4N2MzYjU4OGM3ZTk2NGQ2YjlkYjUwNDJjODhhOQ=='
+ydl_opts = {
+    'format': 'bestaudio/best',
+    'outtmpl': 'test_download.%(ext)s',
+    'postprocessors': [{'key': 'FFmpegExtractAudio', 'preferredcodec': 'mp3', 'preferredquality': '128'}],
+    'quiet': False,
+}
+with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+    ydl.download([url])
+print('files:', [f for f in os.listdir('.') if f.startswith('test_download')])
+"
